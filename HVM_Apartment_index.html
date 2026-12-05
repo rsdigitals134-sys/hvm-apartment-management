@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4eee4">
+  <title>HVM Apartment | Management System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --ivory:#f5f0e7;--paper:#fffdf8;--beige:#e9ddcc;--sand:#d8c4a8;
+      --green:#263d2b;--green2:#3e5940;--sage:#a6b09a;--gold:#b38a4a;
+      --ink:#30291f;--muted:#81796e;--line:#e9e0d4;--red:#ad6252;
+      --shadow:0 14px 38px rgba(57,44,28,.08);
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--ivory);color:var(--ink);font-family:"DM Sans",sans-serif;font-size:14px;line-height:1.5}
+    button,input{font:inherit}button{cursor:pointer}
+    .page{max-width:1440px;margin:auto;padding:24px 30px 112px}
+    .topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .brand-mark{width:48px;height:48px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--green);font-family:"Playfair Display",serif;font-size:24px}
+    .brand-name{font:600 23px "Playfair Display",serif;letter-spacing:2px;color:var(--green)}
+    .brand-sub{font-size:9px;letter-spacing:3px;color:var(--muted);text-transform:uppercase}
+    .top-actions{display:flex;align-items:center;gap:10px}
+    .icon-btn{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--paper);color:var(--green);font-size:18px}
+    .admin-pill{background:#e6eadf;color:var(--green);border-radius:30px;padding:9px 14px;font-size:11px;letter-spacing:1.4px;font-weight:700}
+    .hero{position:relative;overflow:hidden;min-height:245px;border-radius:25px;background:linear-gradient(100deg,rgba(28,53,35,.96),rgba(41,67,45,.83) 54%,rgba(41,67,45,.28)),url("https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1800&q=85") center 48%/cover;color:#fff;margin-bottom:20px;box-shadow:var(--shadow)}
+    .hero-content{padding:35px 42px;max-width:680px}
+    .eyebrow{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:#e1c99f}
+    .hero h1{font:500 clamp(29px,4vw,43px)/1.15 "Playfair Display",serif;margin:12px 0 9px}
+    .hero p{color:#eee9df;margin:0 0 18px;max-width:500px}
+    .date-line{display:flex;flex-wrap:wrap;gap:9px 22px;font-size:12px;color:#f0e7d9}
+    .date-line span{display:flex;align-items:center;gap:7px}
+    .gold-line{width:44px;height:2px;background:var(--gold);margin:17px 0}
+    .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
+    .card{background:var(--paper);border:1px solid rgba(217,201,179,.65);border-radius:20px;padding:20px;box-shadow:var(--shadow)}
+    .stat{min-height:135px;position:relative;overflow:hidden}
+    .stat:first-child{background:var(--green);color:#fff;border-color:var(--green)}
+    .stat-label{font-size:12px;color:var(--muted)}
+    .stat:first-child .stat-label{color:#d9e0d4}
+    .stat-value{display:block;font:500 34px "Playfair Display",serif;margin-top:9px;color:var(--green)}
+    .stat:first-child .stat-value{color:#fff}
+    .stat-icon{font-size:22px;color:var(--gold);margin-bottom:7px}
+    .content-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:16px;margin-bottom:16px}
+    .section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
+    .section-title{font:500 21px "Playfair Display",serif;margin:0;color:var(--green)}
+    .section-sub{font-size:11px;color:var(--muted);margin-top:2px}
+    .soft-tag{background:#f1e8da;color:#86683c;border-radius:30px;padding:7px 11px;font-size:11px}
+    .collection-layout{display:flex;align-items:center;gap:25px;min-height:190px}
+    .ring{width:142px;height:142px;border-radius:50%;display:grid;place-items:center;flex:none;background:conic-gradient(var(--green2) 0 75%,#e7ddcf 75% 100%);position:relative}
+    .ring:before{content:"";position:absolute;inset:13px;background:var(--paper);border-radius:50%}
+    .ring strong{position:relative;font:500 29px "Playfair Display",serif;color:var(--green)}
+    .collection-legend{display:grid;gap:17px;flex:1}
+    .legend-row{display:flex;align-items:flex-start;gap:10px}
+    .legend-dot{width:11px;height:11px;border-radius:50%;background:var(--green2);margin-top:5px;flex:none}
+    .legend-dot.sand{background:var(--sand)}
+    .legend-row small{display:block;color:var(--muted);font-size:11px}
+    .legend-row strong{font:500 21px "Playfair Display",serif;color:var(--green)}
+    .chart{height:185px;display:flex;align-items:flex-end;justify-content:space-around;gap:16px;padding:12px 8px 0;border-bottom:1px solid var(--line);background:repeating-linear-gradient(to bottom,transparent 0,transparent 43px,#eee7dd 44px)}
+    .bar-group{height:100%;display:flex;align-items:flex-end;gap:7px;position:relative;flex:1;justify-content:center}
+    .bar{width:22px;border-radius:7px 7px 0 0;background:var(--green2);min-height:3px}
+    .bar.expense{background:#d7bd98}
+    .bar-label{position:absolute;bottom:-24px;font-size:10px;color:var(--muted)}
+    .chart-note{font-size:10px;color:var(--muted);margin-top:31px}
+    .calendar-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+    .weekday{text-align:center;color:var(--muted);font-size:10px;padding:5px 0}
+    .cal-day{min-height:43px;background:#faf7f1;border-radius:10px;text-align:center;padding:8px 2px;font-size:12px;position:relative}
+    .cal-day.today{background:var(--green);color:#fff}
+    .cal-day.has-due:after{content:"";position:absolute;width:5px;height:5px;border-radius:50%;background:var(--gold);bottom:5px;left:calc(50% - 2px)}
+    .cal-day.muted{color:#b8aea1;background:transparent}
+    .calendar-foot{display:flex;gap:15px;flex-wrap:wrap;margin-top:15px;color:var(--muted);font-size:10px}
+    .upcoming-list{display:grid;gap:0}
+    .due-row{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}
+    .due-row:last-child{border:0}
+    .unit-icon{width:39px;height:39px;border-radius:12px;background:#f1e8da;color:var(--gold);display:grid;place-items:center;font-size:17px}
+    .due-info{flex:1}
+    .due-info strong{display:block;font-size:13px;color:var(--ink)}
+    .due-info small{font-size:11px;color:var(--muted)}
+    .status{font-size:10px;border-radius:30px;padding:6px 10px;background:#f3e5cc;color:#88652e;white-space:nowrap}
+    .status.overdue{background:#f2ded8;color:var(--red)}
+    .overview-banner{display:flex;justify-content:space-between;align-items:center;gap:20px;background:linear-gradient(100deg,#e9dece,#f9f5ed);border:1px solid #e3d6c4;border-radius:20px;padding:22px 26px}
+    .overview-banner h2{font:italic 22px "Playfair Display",serif;color:var(--green);margin:0 0 4px}
+    .overview-banner p{margin:0;color:var(--muted);font-size:12px}
+    .outline-btn{border:1px solid var(--green);border-radius:30px;background:var(--green);color:#fff;padding:11px 17px;font-size:12px;white-space:nowrap}
+    .bottom-nav{position:fixed;z-index:10;bottom:14px;left:50%;transform:translateX(-50%);width:min(760px,calc(100% - 28px));display:grid;grid-template-columns:repeat(5,1fr);gap:5px;padding:9px;background:rgba(35,59,40,.97);border:1px solid rgba(255,255,255,.18);border-radius:22px;box-shadow:0 12px 35px rgba(25,43,29,.28);backdrop-filter:blur(14px)}
+    .nav-item{background:transparent;color:#dfe5dc;border:0;border-radius:15px;padding:8px 4px;font-size:10px;display:grid;justify-items:center;gap:3px}
+    .nav-item .nav-icon{font-size:19px;line-height:1.1}
+    .nav-item.active{background:rgba(226,220,194,.22);color:#fff}
+    .placeholder{padding:38px;text-align:center;color:var(--muted)}
+    .login-wrap{min-height:75vh;display:grid;place-items:center}
+    .login-card{width:min(430px,100%);padding:34px}
+    .login-card h1{font:500 30px "Playfair Display",serif;color:var(--green);margin:0 0 7px}
+    .field{display:grid;gap:7px;margin:16px 0}.field label{font-size:12px;color:var(--muted)}
+    input{width:100%;border:1px solid var(--line);border-radius:12px;padding:13px;background:#fff;color:var(--ink)}
+    .primary-btn{width:100%;border:0;border-radius:12px;background:var(--green);color:#fff;padding:13px;font-weight:600;margin-top:7px}
+    .hint{font-size:11px;color:var(--muted);margin-top:15px}.error{color:var(--red);font-size:12px;min-height:18px}
+    .hidden{display:none!important}
+    @media(max-width:900px){.page{padding:18px 18px 110px}.stats{grid-template-columns:repeat(2,1fr)}.content-grid{grid-template-columns:1fr}.hero{min-height:220px}}
+    @media(max-width:560px){
+      .page{padding:14px 13px 105px}.topbar{margin-bottom:14px}.brand-mark{width:41px;height:41px}.brand-name{font-size:19px}.brand-sub{font-size:8px;letter-spacing:2px}.admin-pill{display:none}
+      .hero{min-height:240px;border-radius:20px;background-position:58% center}.hero-content{padding:27px 22px}.hero h1{font-size:31px}.hero p{font-size:12px;max-width:280px}
+      .stats{gap:9px}.stat{min-height:116px;padding:15px;border-radius:16px}.stat-value{font-size:28px}.card{padding:16px;border-radius:17px}
+      .collection-layout{gap:16px;min-height:160px}.ring{width:116px;height:116px}.ring:before{inset:11px}.ring strong{font-size:25px}
+      .section-title{font-size:19px}.chart{height:165px}.cal-day{min-height:39px;padding:7px 1px}.overview-banner{padding:18px;align-items:flex-start;flex-direction:column}
+      .bottom-nav{bottom:8px;width:calc(100% - 16px);border-radius:18px}.nav-item{font-size:9px;padding:7px 2px}.nav-item .nav-icon{font-size:18px}
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">H</div>
+        <div><div class="brand-name">HVM APARTMENT</div><div class="brand-sub">Management System</div></div>
+      </div>
+      <div class="top-actions"><span class="admin-pill">PRIVATE ADMIN</span><button class="icon-btn" aria-label="Notifications">♧</button></div>
+    </header>
+
+    <section id="login" class="login-wrap">
+      <div class="card login-card">
+        <div class="eyebrow" style="color:var(--gold)">Welcome back</div>
+        <h1>Manage your property.</h1>
+        <p class="section-sub">Sign in to access your apartment records and financial overview.</p>
+        <form id="loginForm">
+          <div class="field"><label for="email">Admin email</label><input id="email" type="email" autocomplete="username" required></div>
+          <div class="field"><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required></div>
+          <button class="primary-btn" type="submit">Sign in to HVM</button>
+        </form>
+        <p id="loginError" class="error"></p>
+        <p class="hint">Private access only. Tenant and payment information must remain inside the secured admin area.</p>
+      </div>
+    </section>
+
+    <section id="app" class="hidden">
+      <section class="hero">
+        <div class="hero-content">
+          <div class="eyebrow">Your property at a glance</div>
+          <h1>Good day. Welcome to HVM.</h1>
+          <p>A clearer view of your apartment operations, rent collections, and property performance.</p>
+          <div class="gold-line"></div>
+          <div class="date-line">
+            <span>▦ <b>Today:</b> <time id="todayLabel"></time></span>
+            <span>◷ <b>Viewed:</b> <time id="viewedLabel"></time></span>
+          </div>
+        </div>
+      </section>
+
+      <div class="stats">
+        <article class="card stat"><div class="stat-icon">⌂</div><div class="stat-label">Total Units</div><strong class="stat-value" id="unitCount">—</strong></article>
+        <article class="card stat"><div class="stat-icon">♙</div><div class="stat-label">Occupied</div><strong class="stat-value" id="occupiedCount">—</strong></article>
+        <article class="card stat"><div class="stat-icon">⌂</div><div class="stat-label">Vacant</div><strong class="stat-value" id="vacantCount">—</strong></article>
+        <article class="card stat"><div class="stat-icon">₱</div><div class="stat-label">Collected This Month</div><strong class="stat-value" id="collected">—</strong></article>
+      </div>
+
+      <div class="content-grid">
+        <section class="card">
+          <div class="section-head"><div><h2 class="section-title">Collection Progress</h2><div class="section-sub" id="monthLabel"></div></div><span class="soft-tag">Monthly overview</span></div>
+          <div class="collection-layout">
+            <div class="ring"><strong id="collectionPercent">—</strong></div>
+            <div class="collection-legend">
+              <div class="legend-row"><i class="legend-dot"></i><div><small>Collected</small><strong id="collectionAmount">₱0</strong></div></div>
+              <div class="legend-row"><i class="legend-dot sand"></i><div><small>Outstanding</small><strong id="outstandingAmount">—</strong></div></div>
+            </div>
+          </div>
+          <p class="hint">Collection progress will be calculated from actual rent records once the rent and payment modules are connected.</p>
+        </section>
+        <section class="card">
+          <div class="section-head"><div><h2 class="section-title">Income vs. Expenses</h2><div class="section-sub">Financial snapshot</div></div><span class="soft-tag">Reports</span></div>
+          <div class="chart" aria-label="Income and expenses chart preview">
+            <div class="bar-group"><div class="bar" style="height:48%"></div><div class="bar expense" style="height:24%"></div><span class="bar-label">Income</span></div>
+            <div class="bar-group"><div class="bar" style="height:65%"></div><div class="bar expense" style="height:34%"></div><span class="bar-label">Expenses</span></div>
+            <div class="bar-group"><div class="bar" style="height:78%"></div><div class="bar expense" style="height:39%"></div><span class="bar-label">Net</span></div>
+          </div>
+          <p class="chart-note">Illustrative layout only — actual chart values will appear when financial records are connected.</p>
+        </section>
+      </div>
+
+      <div class="content-grid">
+        <section class="card">
+          <div class="section-head"><div><h2 class="section-title">Rent Calendar</h2><div class="section-sub" id="calendarMonth"></div></div><span class="soft-tag">This month</span></div>
+          <div class="calendar-grid" id="calendarGrid"></div>
+          <div class="calendar-foot"><span>● Paid</span><span style="color:var(--gold)">● Due soon</span><span style="color:var(--red)">● Overdue</span></div>
+          <p class="hint">Calendar dates will be matched with unit due dates after tenant records are connected.</p>
+        </section>
+        <section class="card">
+          <div class="section-head"><div><h2 class="section-title">Upcoming Dues</h2><div class="section-sub">Next rent due dates</div></div><span class="soft-tag">Reminders</span></div>
+          <div class="upcoming-list">
+            <div class="due-row"><div class="unit-icon">⌂</div><div class="due-info"><strong>Unit due dates</strong><small>Upcoming tenant dues will appear here</small></div><span class="status">Pending setup</span></div>
+            <div class="due-row"><div class="unit-icon">◷</div><div class="due-info"><strong>Payment monitoring</strong><small>Paid, partial, and overdue status</small></div><span class="status">Pending setup</span></div>
+          </div>
+          <div class="hint">No tenant names or private balances are shown on this overview preview.</div>
+        </section>
+      </div>
+
+      <section class="overview-banner">
+        <div><h2>Property Overview</h2><p>Track occupancy, rent collections, expenses, and the overall performance of your apartments.</p></div>
+        <button class="outline-btn" data-view="reports">View Reports&nbsp; →</button>
+      </section>
+
+      <section id="otherView" class="card hidden" style="margin-top:16px">
+        <h2 class="section-title" id="otherTitle">Section</h2>
+        <div class="placeholder">This section is part of the HVM build plan. Its records and actions will be connected in the next development step.</div>
+      </section>
+    </section>
+  </div>
+
+  <nav id="bottomNav" class="bottom-nav hidden" aria-label="Main navigation">
+    <button class="nav-item active" data-view="dashboard"><span class="nav-icon">⌂</span>Home</button>
+    <button class="nav-item" data-view="calendar"><span class="nav-icon">▦</span>Calendar</button>
+    <button class="nav-item" data-view="payments"><span class="nav-icon">▣</span>Payments</button>
+    <button class="nav-item" data-view="expenses"><span class="nav-icon">▤</span>Expenses</button>
+    <button class="nav-item" data-view="more"><span class="nav-icon">•••</span>More</button>
+  </nav>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    // Existing Supabase project connection. Keep this publishable key in the browser only.
+    const SUPABASE_URL = "https://jxhqvfvdrlqzjdzmgrom.supabase.co";
+    const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_YA1iG_sL2rYNHjUNlApBbg_QlLYfhgN";
+
+    const $ = id => document.getElementById(id);
+    const peso = n => new Intl.NumberFormat("en-PH",{style:"currency",currency:"PHP",maximumFractionDigits:0}).format(Number(n)||0);
+    const manilaDate = new Intl.DateTimeFormat("en-PH",{timeZone:"Asia/Manila",weekday:"long",year:"numeric",month:"long",day:"numeric"});
+    const manilaTime = new Intl.DateTimeFormat("en-PH",{timeZone:"Asia/Manila",hour:"numeric",minute:"2-digit",hour12:true});
+    function updateDateTime(){
+      const now = new Date();
+      $("todayLabel").textContent = manilaDate.format(now);
+      $("viewedLabel").textContent = manilaDate.format(now) + " • " + manilaTime.format(now);
+      $("monthLabel").textContent = new Intl.DateTimeFormat("en-PH",{timeZone:"Asia/Manila",month:"long",year:"numeric"}).format(now);
+      $("calendarMonth").textContent = $("monthLabel").textContent;
+    }
+    updateDateTime();
+
+    function drawCalendar(){
+      const now = new Date();
+      const parts = new Intl.DateTimeFormat("en-US",{timeZone:"Asia/Manila",year:"numeric",month:"numeric",day:"numeric"}).formatToParts(now);
+      const get = type => Number(parts.find(p=>p.type===type).value);
+      const year=get("year"), month=get("month")-1, today=get("day");
+      const first = new Date(year,month,1).getDay();
+      const days = new Date(year,month+1,0).getDate();
+      const grid=$("calendarGrid"); grid.innerHTML="";
+      ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].forEach(day=>{const el=document.createElement("div");el.className="weekday";el.textContent=day;grid.append(el)});
+      for(let i=0;i<first;i++){const el=document.createElement("div");el.className="cal-day muted";grid.append(el)}
+      for(let d=1;d<=days;d++){const el=document.createElement("div");el.className="cal-day"+(d===today?" today":"");el.textContent=d;grid.append(el)}
+    }
+    drawCalendar();
+
+    let client=null;
+    if(window.supabase){
+      client=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+    }
+    $("loginForm").addEventListener("submit",async event=>{
+      event.preventDefault();$("loginError").textContent="";
+      if(!client){$("loginError").textContent="Unable to load the secure sign-in service. Please refresh and try again.";return;}
+      const {error}=await client.auth.signInWithPassword({email:$("email").value,password:$("password").value});
+      if(error){$("loginError").textContent=error.message;return;}
+      await showApp();
+    });
+    async function showApp(){
+      if(!client)return;
+      const {data:{session}}=await client.auth.getSession();
+      if(!session){$("login").classList.remove("hidden");$("app").classList.add("hidden");$("bottomNav").classList.add("hidden");return;}
+      $("login").classList.add("hidden");$("app").classList.remove("hidden");$("bottomNav").classList.remove("hidden");
+      const [unitsResult,occupiedResult,vacantResult]=await Promise.all([
+        client.from("units").select("*",{count:"exact",head:true}),
+        client.from("units").select("*",{count:"exact",head:true}).eq("occupancy_status","occupied"),
+        client.from("units").select("*",{count:"exact",head:true}).eq("occupancy_status","vacant")
+      ]);
+      $("unitCount").textContent=unitsResult.count??"—";
+      $("occupiedCount").textContent=occupiedResult.count??"—";
+      $("vacantCount").textContent=vacantResult.count??"—";
+      const parts=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Manila",year:"numeric",month:"2-digit"}).formatToParts(new Date());
+      const year=parts.find(p=>p.type==="year").value, month=parts.find(p=>p.type==="month").value;
+      const start=`${year}-${month}-01`;
+      const end=new Date(Number(year),Number(month),0).toISOString().slice(0,10);
+      const {data:payments,error}=await client.from("payments").select("amount_received").gte("payment_date",start).lte("payment_date",end);
+      if(!error){
+        const total=(payments||[]).reduce((sum,p)=>sum+Number(p.amount_received||0),0);
+        $("collected").textContent=peso(total);$("collectionAmount").textContent=peso(total);
+      }else{$("collected").textContent="—";}
+    }
+    function openView(view){
+      document.querySelectorAll(".nav-item").forEach(b=>b.classList.toggle("active",b.dataset.view===view));
+      const names={dashboard:"Home",calendar:"Rent Calendar",payments:"Payments",expenses:"Expenses",more:"More",tenants:"Tenants",units:"Units",reports:"Financial Reports",settings:"Settings"};
+      if(view==="dashboard"){$("otherView").classList.add("hidden");return;}
+      $("otherView").classList.remove("hidden");
+      $("otherTitle").textContent=names[view]||"More";
+      $("otherView").scrollIntoView({behavior:"smooth",block:"center"});
+    }
+    document.querySelectorAll("[data-view]").forEach(button=>button.addEventListener("click",()=>{
+      if(button.dataset.view==="more"){
+        const choice=prompt("Open section: type Tenants, Units, Reports, or Settings");
+        if(!choice)return;
+        const key=choice.toLowerCase();
+        openView(({tenants:"tenants",units:"units",reports:"reports",settings:"settings"})[key]||"more");
+      }else openView(button.dataset.view);
+    }));
+    document.addEventListener("click",async event=>{
+      if(event.target.id==="logoutBtn"&&client){await client.auth.signOut();}
+    });
+    if(client)client.auth.getSession().then(showApp);
+  </script>
+</body>
+</html>
