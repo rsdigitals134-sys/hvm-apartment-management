@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f0e8">
+  <title>HVM Apartment Management</title>
+  <style>
+    :root{--ivory:#f5f0e8;--paper:#fffdf9;--taupe:#d8c8b5;--sage:#a8b09a;--mocha:#51483e;--muted:#8b8175;--line:#e9e1d7;--green:#61765c;--red:#a85f52;--gold:#a17d43}
+    *{box-sizing:border-box}body{margin:0;background:var(--ivory);color:var(--mocha);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    button,input{font:inherit}button{cursor:pointer;border:0;border-radius:12px;padding:11px 15px;background:var(--mocha);color:white;font-weight:600}
+    .wrap{max-width:1180px;margin:auto;padding:22px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px}
+    .brand{font-family:Georgia,serif;font-size:25px;letter-spacing:.2px}.sub{font-size:12px;color:var(--muted);margin-top:2px}
+    .pill{background:#e7eadf;color:#53634d;border-radius:30px;padding:7px 11px;font-size:12px}
+    .panel{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 5px 22px #51483e0a}
+    .login{max-width:430px;margin:9vh auto}.login h1{font:28px Georgia,serif;margin:0 0 6px}.field{display:grid;gap:6px;margin:14px 0}.field label{font-size:13px;color:var(--muted)}input{width:100%;border:1px solid var(--line);background:#fff;border-radius:10px;padding:12px;color:var(--mocha)}
+    .hint{font-size:12px;color:var(--muted);margin-top:12px}.error{color:var(--red);font-size:13px;min-height:20px}.hidden{display:none!important}
+    .layout{display:grid;grid-template-columns:210px 1fr;gap:18px}.nav{display:grid;gap:7px;align-content:start}.nav button{background:transparent;color:var(--mocha);text-align:left;font-weight:500}.nav button.active,.nav button:hover{background:#eee8df}
+    .mainhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;gap:12px}.mainhead h1{font:26px Georgia,serif;margin:0}
+    .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}.stat small{color:var(--muted)}.stat strong{display:block;font:25px Georgia,serif;margin-top:8px}
+    .grid2{display:grid;grid-template-columns:1.25fr .75fr;gap:14px}.section-title{font:19px Georgia,serif;margin:0 0 12px}
+    .calendar-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.dayname,.day{padding:8px 3px;text-align:center;font-size:12px}.dayname{color:var(--muted)}.day{background:#faf7f2;border-radius:9px;min-height:58px}.day.today{outline:2px solid var(--sage)}.day em{display:block;font-style:normal;font-size:10px;margin-top:4px;color:var(--green)}
+    .legend{display:flex;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:12px;margin-top:12px}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}.notice{background:#f2eee7;border-radius:12px;padding:12px;color:var(--muted);font-size:13px}
+    .table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:11px 8px;border-bottom:1px solid var(--line);white-space:nowrap}th{color:var(--muted);font-weight:500}
+    @media(max-width:760px){.wrap{padding:14px}.layout{grid-template-columns:1fr}.nav{display:flex;overflow:auto}.nav button{white-space:nowrap}.stats{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}.mainhead h1{font-size:22px}.brand{font-size:22px}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <div><div class="brand">HVM Apartment</div><div class="sub">Management Portal</div></div>
+      <span class="pill">MINIMAL WARM</span>
+    </header>
+
+    <section id="login" class="panel login">
+      <h1>Welcome back</h1>
+      <p class="sub">Sign in to manage your apartment records.</p>
+      <form id="loginForm">
+        <div class="field"><label for="email">Admin email</label><input id="email" type="email" autocomplete="username" required></div>
+        <div class="field"><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required></div>
+        <button type="submit" style="width:100%">Sign in</button>
+      </form>
+      <p id="loginError" class="error"></p>
+      <p class="hint">Private admin access. Your records are protected by Supabase authentication and database policies.</p>
+    </section>
+
+    <section id="app" class="hidden">
+      <div class="layout">
+        <nav class="panel nav">
+          <button class="active" data-view="dashboard">Overview</button>
+          <button data-view="calendar">Rent Calendar</button>
+          <button data-view="tenants">Tenants</button>
+          <button data-view="units">Units</button>
+          <button data-view="payments">Payments</button>
+          <button data-view="expenses">Expenses</button>
+          <button data-view="reports">Financial Reports</button>
+          <button id="logoutBtn">Sign out</button>
+        </nav>
+        <main>
+          <div class="mainhead"><div><h1 id="viewTitle">Overview</h1><div class="sub" id="todayLabel"></div></div><span class="pill">ADMIN</span></div>
+          <div class="stats">
+            <div class="panel stat"><small>Total units</small><strong id="unitCount">—</strong></div>
+            <div class="panel stat"><small>Occupied</small><strong id="occupiedCount">—</strong></div>
+            <div class="panel stat"><small>Vacant</small><strong id="vacantCount">—</strong></div>
+            <div class="panel stat"><small>Collected this month</small><strong id="collected">—</strong></div>
+          </div>
+          <div class="grid2">
+            <section class="panel">
+              <div class="calendar-head"><h2 class="section-title">Rent calendar</h2><span class="sub" id="monthLabel"></span></div>
+              <div class="calendar" id="calendarGrid"></div>
+              <div class="legend"><span><i class="dot" style="background:#a8b09a"></i>Due date</span><span><i class="dot" style="background:#a17d43"></i>Payment recorded</span></div>
+            </section>
+            <section class="panel">
+              <h2 class="section-title">Quick notes</h2>
+              <div class="notice">Your private dashboard is ready to connect. Add unit and tenant records after we finish verifying the app connection.</div>
+              <p class="hint">The public read-only dashboard will be built separately so private tenant and payment details are not exposed.</p>
+            </section>
+          </div>
+          <section class="panel" style="margin-top:14px">
+            <h2 class="section-title">Recent activity</h2>
+            <div class="table-wrap"><table><thead><tr><th>Module</th><th>Status</th><th>Next step</th></tr></thead><tbody>
+              <tr><td>Database</td><td>Created</td><td>Connect and verify</td></tr>
+              <tr><td>Admin account</td><td>Created</td><td>Test sign-in</td></tr>
+              <tr><td>Calendar</td><td>Preview</td><td>Load actual rent due dates</td></tr>
+            </tbody></table></div>
+          </section>
+        </main>
+      </div>
+    </section>
+  </div>
+  <script>
+    // Configure these two values before using the app.
+    const SUPABASE_URL = "PASTE_YOUR_PROJECT_URL_HERE";
+    const SUPABASE_PUBLISHABLE_KEY = "PASTE_YOUR_PUBLISHABLE_KEY_HERE";
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    const $ = id => document.getElementById(id);
+    const peso = n => new Intl.NumberFormat("en-PH",{style:"currency",currency:"PHP",maximumFractionDigits:0}).format(n||0);
+    const date = new Date();
+    $("todayLabel").textContent = date.toLocaleDateString("en-PH",{weekday:"long",year:"numeric",month:"long",day:"numeric"});
+    $("monthLabel").textContent = date.toLocaleDateString("en-PH",{month:"long",year:"numeric"});
+    function drawCalendar(){
+      const first = new Date(date.getFullYear(),date.getMonth(),1).getDay();
+      const count = new Date(date.getFullYear(),date.getMonth()+1,0).getDate();
+      const grid = $("calendarGrid"); grid.innerHTML = "";
+      ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].forEach(x=>{const e=document.createElement("div");e.className="dayname";e.textContent=x;grid.append(e)});
+      for(let i=0;i<first;i++){const e=document.createElement("div");grid.append(e)}
+      for(let d=1;d<=count;d++){const e=document.createElement("div");e.className="day"+(d===date.getDate()?" today":"");e.textContent=d;grid.append(e)}
+    }
+    drawCalendar();
+    let client = null;
+    const configured = !SUPABASE_URL.includes("PASTE_") && !SUPABASE_PUBLISHABLE_KEY.includes("PASTE_");
+    if(configured && window.supabase) client = window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+    $("loginForm").addEventListener("submit",async ev=>{
+      ev.preventDefault(); $("loginError").textContent="";
+      if(!client){$("loginError").textContent="App setup is not complete yet. We still need to add the Supabase connection details.";return;}
+      const {error}=await client.auth.signInWithPassword({email:$("email").value,password:$("password").value});
+      if(error){$("loginError").textContent=error.message;return;}
+      await showApp();
+    });
+    async function showApp(){
+      if(!client)return;
+      const {data:{session}}=await client.auth.getSession();
+      if(!session){$("login").classList.remove("hidden");$("app").classList.add("hidden");return;}
+      $("login").classList.add("hidden");$("app").classList.remove("hidden");
+      const [{count:units},{count:occupied},{count:vacant}] = await Promise.all([
+        client.from("units").select("*",{count:"exact",head:true}),
+        client.from("units").select("*",{count:"exact",head:true}).eq("occupancy_status","occupied"),
+        client.from("units").select("*",{count:"exact",head:true}).eq("occupancy_status","vacant")
+      ]);
+      $("unitCount").textContent=units??0;$("occupiedCount").textContent=occupied??0;$("vacantCount").textContent=vacant??0;
+      const start=new Date(date.getFullYear(),date.getMonth(),1).toISOString().slice(0,10);
+      const end=new Date(date.getFullYear(),date.getMonth()+1,0).toISOString().slice(0,10);
+      const {data:payments}=await client.from("payments").select("amount_received").gte("payment_date",start).lte("payment_date",end);
+      $("collected").textContent=peso((payments||[]).reduce((s,p)=>s+Number(p.amount_received),0));
+    }
+    $("logoutBtn").addEventListener("click",async()=>{if(client)await client.auth.signOut();$("app").classList.add("hidden");$("login").classList.remove("hidden")});
+    document.querySelectorAll("[data-view]").forEach(btn=>btn.addEventListener("click",()=>{
+      document.querySelectorAll("[data-view]").forEach(b=>b.classList.remove("active"));btn.classList.add("active");
+      $("viewTitle").textContent=btn.textContent;
+      if(btn.dataset.view!=="dashboard") alert("This section will be enabled in the next build step. Your database is not changed.");
+    }));
+    if(client) client.auth.getSession().then(showApp);
+  </script>
+</body>
+</html>
